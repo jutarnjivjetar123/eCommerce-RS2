@@ -8,6 +8,7 @@ namespace eCommerce.Models.Entities;
 [Table("Products")]
 public class Product
 {
+
     [Key]
     public int ProductId { get; set; }
 
@@ -50,4 +51,6 @@ public class Product
     public virtual ICollection<SalesInvoiceItem> SalesInvoiceItems { get; set; } = new List<SalesInvoiceItem>();
 
     public virtual ICollection<ProductReview> ProductReviews { get; set; } = new List<ProductReview>();
+
+    //State Machine states - Draft, Active, Hidden, Soft Deleted
 }

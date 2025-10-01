@@ -5,8 +5,6 @@ using eCommerce.Models.SearchObjects;
 
 namespace eCommerce.Services.Interfaces;
 
-public interface IUsersService : IService<UserResponse, UsersSearchObject>
+public interface IUsersService : ICRUDService<UserResponse, UsersSearchObject, UsersInsertRequest, UsersUpdateRequest>
 {
-    UserResponse Insert(UsersInsertRequest request);
-    UserResponse Update(int id, UsersUpdateRequest request);
 }

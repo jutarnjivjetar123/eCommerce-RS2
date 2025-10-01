@@ -6,7 +6,7 @@ using MapsterMapper;
 
 namespace eCommerce.Services;
 
-public class BaseService<TModel, TSearch, TDbEntity>(
+public abstract class BaseService<TModel, TSearch, TDbEntity>(
     AppDbContext dbContext,
     IMapper mapper
     ) : IService<TModel, TSearch> where TSearch : BaseSearchObject where TDbEntity : class where TModel : class

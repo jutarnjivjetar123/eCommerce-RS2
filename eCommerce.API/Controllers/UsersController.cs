@@ -9,21 +9,8 @@ namespace eCommerce.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UsersController(IUsersService service) : BaseController<UserResponse, UsersSearchObject>(service)
+    public class UsersController : BaseCRUDController<UserResponse, UsersSearchObject, UsersInsertRequest, UsersUpdateRequest>
     {
-
-
-
-        [HttpPost]
-        public UserResponse Insert(UsersInsertRequest request)
-        {
-            return service.Insert(request);
-        }
-
-        [HttpPut("{id}")]
-        public UserResponse Update([FromRoute] int id, [FromBody] UsersUpdateRequest request)
-        {
-            return service.Update(id, request);
-        }
+        public UsersController(IUsersService service) : base(service) { }
     }
 }

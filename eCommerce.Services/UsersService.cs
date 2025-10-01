@@ -16,7 +16,7 @@ using System.Linq.Dynamic.Core;
 
 namespace eCommerce.Services;
 
-public class UsersService(AppDbContext dbContext, IMapper mapper) : BaseService<UserResponse, UsersSearchObject, User>(dbContext, mapper), IUsersService
+public class UsersService(AppDbContext dbContext, IMapper mapper) : BaseCRUDService<UserResponse, UsersSearchObject, User, UsersInsertRequest, UsersUpdateRequest>(dbContext, mapper), IUsersService
 {
     public override IQueryable<User> AddFilter(UsersSearchObject search, IQueryable<User> query)
     {
@@ -65,23 +65,17 @@ public class UsersService(AppDbContext dbContext, IMapper mapper) : BaseService<
     }
 
 
-    public UserResponse Insert(UsersInsertRequest request)
+    public override void BeforeInsert(UsersInsertRequest request, User entity)
     {
         if (request.Password != request.PasswordConfirmation)
         {
             throw new Exception("Password and password confirmation must be the same");
         }
 
-        User user = new User();
-        _mapper.Map(request, user);
+        entity.PasswordSalt = GenerateSalt();
+        entity.PasswordHash = GenerateHash(entity.PasswordSalt, request.Password);
 
-        user.PasswordSalt = GenerateSalt();
-        user.PasswordHash = GenerateHash(user.PasswordSalt, request.Password);
-
-        _dbContext.Add(user);
-        _dbContext.SaveChanges();
-
-        return _mapper.Map<User, UserResponse>(user);
+        base.BeforeInsert(request, entity);
     }
 
     public static string GenerateSalt()
@@ -107,12 +101,8 @@ public class UsersService(AppDbContext dbContext, IMapper mapper) : BaseService<
         return Convert.ToBase64String(inArray);
     }
 
-    public UserResponse Update(int id, UsersUpdateRequest request)
+    public override void BeforeUpdate(UsersUpdateRequest request, User entity)
     {
-        var entity = _dbContext.Users.Find(id);
-
-        _mapper.Map(request, entity);
-
         if (!string.IsNullOrEmpty(request.Password))
         {
             if (request.Password != request.PasswordConfirmation)
@@ -124,9 +114,7 @@ public class UsersService(AppDbContext dbContext, IMapper mapper) : BaseService<
             entity.PasswordHash = GenerateHash(entity.PasswordSalt, request.Password);
         }
 
-        _dbContext.SaveChanges();
-
-        return _mapper.Map<UserResponse>(entity);
+        base.BeforeUpdate(request, entity);
     }
 
 
