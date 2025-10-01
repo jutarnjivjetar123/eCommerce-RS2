@@ -1,0 +1,31 @@
+using eCommerce.Models.SearchObjects;
+using eCommerce.Services.Interfaces;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace eCommerce.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class BaseCRUDController<TModel, TSearch, TInsert, TUpdate> : BaseController<TModel, TSearch> where TSearch : BaseSearchObject where TModel : class
+    {
+        public BaseCRUDController(ICRUDService<TModel, TSearch, TInsert, TUpdate> service) : base(service)
+        {
+        }
+
+
+
+        [HttpPost]
+        public TModel Insert(TInsert request)
+        {
+            
+            return service.Insert(request);
+        }
+
+        [HttpPut("{id}")]
+        public UserResponse Update([FromRoute] int id, [FromBody] UsersUpdateRequest request)
+        {
+            return service.Update(id, request);
+        }
+    }
+}

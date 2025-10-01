@@ -1,0 +1,16 @@
+using System;
+using eCommerce.Models;
+using eCommerce.Models.Entities;
+using eCommerce.Services.Interfaces;
+using Microsoft.Identity.Client;
+
+namespace eCommerce.Services;
+
+public class UsersService(AppDbContext dbContext) : IUsersService
+{
+    private readonly AppDbContext _dbContext = dbContext;
+    public List<Models.User> GetList()
+    {
+        List<Models.User>  
+    }
+}

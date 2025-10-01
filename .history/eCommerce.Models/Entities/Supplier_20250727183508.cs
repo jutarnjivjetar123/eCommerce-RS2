@@ -1,0 +1,19 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Suppliers")]
+public class Supplier
+{
+
+    [Key]
+    public int SupplierId { get; set; }
+
+    [Required, MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
+    [MaxLength(150)]
+    public string? ContactPerson { get; set; } = null;
+    
+}

@@ -1,0 +1,17 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("UnitOfMeasures")]
+public class UnitOfMeasure
+{
+    [Key]
+    public int UnitOfMeasureId { get; set; }
+
+    [Required, MaxLength(50)]
+    public string Name { get; set; } = string.Empty;
+    
+    public virtual int MyProperty { get; private set; }
+}

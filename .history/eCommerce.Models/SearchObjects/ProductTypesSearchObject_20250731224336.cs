@@ -1,0 +1,8 @@
+using System;
+
+namespace eCommerce.Models.SearchObjects;
+
+public class ProductTypesSearchObject
+{
+
+}

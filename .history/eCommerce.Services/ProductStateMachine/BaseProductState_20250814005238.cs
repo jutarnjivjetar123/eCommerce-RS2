@@ -1,0 +1,13 @@
+using System;
+using eCommerce.Models;
+using eCommerce.Models.Requests;
+
+namespace eCommerce.Services.ProductStateMachine;
+
+public class BaseProductState
+{
+    public ProductResponse Insert(ProductInsertRequest request)
+    { 
+        throw 
+    }
+}

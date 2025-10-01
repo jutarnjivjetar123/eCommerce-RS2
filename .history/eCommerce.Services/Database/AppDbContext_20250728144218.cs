@@ -1,0 +1,96 @@
+using System.Xml.Schema;
+using eCommerce.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+
+public class AppDbContext : DbContext
+{
+
+
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<Product> Products { get; set; }
+    public DbSet<Customer> Customers { get; set; }
+    public DbSet<Order> Order { get; set; }
+    public DbSet<OrderItem> OrderItems { get; set; }
+    public DbSet<ProductReview> ProductReviews { get; set; }
+    public DbSet<ProductType> ProductTypes { get; set; }
+    public DbSet<PurchaseInvoice> PurchaseInvoice { get; set; }
+    public DbSet<PurchaseInvoiceItem> PurchaseInvoiceItems { get; set; }
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<SalesInvoice> SalesInvoices { get; set; }
+    public DbSet<SalesInvoiceItem> SalesInvoiceItems { get; set; }
+    public DbSet<Supplier> Suppliers { get; set; }
+    public DbSet<UnitOfMeasure> UnitOfMeasures { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<UserRole> UserRoles { get; set; }
+    public DbSet<Warehouse> Warehouses { get; set; }
+
+
+
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Optional: configure base properties globally
+        modelBuilder.Entity<Product>().Property(p => p.CreatedAt).HasConversion<long>();
+        modelBuilder.Entity<Product>().Property(p => p.UpdatedAt).HasConversion<long>();
+
+        modelBuilder.Entity<SalesInvoiceItem>(entity =>
+        {
+            entity.HasOne(x => x.SalesInvoice).WithMany(x => x.SalesInvoiceItems)
+            .HasForeignKey(x => x.SalesInvoiceId)
+            .OnDelete(DeleteBehavior.SetNull)
+            .HasConstraintName("FK_SalesInvoiceItems_SalesInvoices");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.SalesInvoiceItems)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_SalesInvoiceItems_Products");
+
+        });
+
+        modelBuilder.Entity<SalesInvoice>(entity =>
+        {
+            entity.HasOne(d => d.User).WithMany(p => p.SalesInvoices)
+                .HasForeignKey(d => d.)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Izlazi_Korisnici");
+
+            entity.HasOne(d => d.Narudzba).WithMany(p => p.Izlazis)
+                .HasForeignKey(d => d.NarudzbaId)
+                .HasConstraintName("FK_Izlazi_Narudzbe");
+
+            entity.HasOne(d => d.Skladiste).WithMany(p => p.Izlazis)
+                .HasForeignKey(d => d.SkladisteId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Izlazi_Skladista");
+        });
+    }
+
+    public override int SaveChanges()
+    {
+        SetTimestamps();
+        return base.SaveChanges();
+    }
+
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        SetTimestamps();
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void SetTimestamps()
+    {
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        foreach (var entry in ChangeTracker.Entries<BaseEntityClass>())
+        {
+            if (entry.State == EntityState.Added)
+                entry.Entity.CreatedAt = now;
+
+            if (entry.State == EntityState.Modified)
+                entry.Entity.UpdatedAt = now;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+using System;
+using eCommerce.Models;
+using eCommerce.Models.SearchObjects;
+using eCommerce.Services.Interfaces;
+using MapsterMapper;
+
+namespace eCommerce.Services;
+
+public class ProductTypesService(AppDbContext dbContext, IMapper mapper) : IProductTypesService
+{
+    private readonly 
+    public PagedResult<ProductTypesResponse> GetList(ProductTypesSearchObject searchObject)
+    {
+        throw new NotImplementedException();
+    }
+}

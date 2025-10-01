@@ -1,0 +1,21 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("PurchaseInvoiceItems")]
+public class PurchaseInvoiceItems
+{
+    [Key]
+    public int PurchaseInvoiceItemId { get; set; }
+
+    [Required]
+    public int PurchaseInvoiceId { get; set; }
+
+    [ForeignKey(nameof(PurchaseInvoiceId))]
+    public PurchaseInvoice? PurchaseInvoice { get; set; }
+
+    public int ProductId { get; set; }
+    
+}

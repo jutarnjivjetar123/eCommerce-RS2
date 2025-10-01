@@ -1,0 +1,16 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("SalesInvoiceItems")]
+public class SalesInvoiceItem
+{
+    [Key]
+    public int SalesInvoiceItemId { get; set; }
+
+    public int SalesInvoiceId { get; set; }
+
+    [ForeignKey(nameof())]
+}

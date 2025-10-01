@@ -1,0 +1,33 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("SalesInvoices")]
+public class SalesInvoice
+{
+    [Key]
+    public int SalesInvoiceId { get; set; }
+
+    [Required]
+    public string InvoiceNumber { get; set; } = string.Empty;
+
+    [Required]
+    public DateTime Date { get; set; }
+
+    [Required]
+    public int UserId { get; set; }
+
+    [ForeignKey(nameof(UserId))]
+    public User? User { get; set; } = null;
+
+    public bool IsCompleted { get; set; } = false;
+
+    [Required]
+    [Column(TypeName = "decimal(18,2)")]
+    [Range(0, double.MaxValue)]
+    public decimal AmountWithoutVAT { get; set; } = 0.0m;
+
+    
+}

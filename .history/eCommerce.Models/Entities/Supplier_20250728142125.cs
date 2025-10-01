@@ -1,0 +1,37 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Suppliers")]
+public class Supplier : BaseEntityClass
+{
+
+    [Key]
+    public int SupplierId { get; set; }
+
+    [Required, MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
+
+    [MaxLength(100)]
+    public string? ContactPerson { get; set; } = null;
+
+    [Required, MaxLength(100)]
+    public string Address { get; set; } = string.Empty;
+
+    [Required, Max]
+    public string PhoneNumber { get; set; } = string.Empty;
+
+    public string? Fax { get; set; } = null;
+
+    public string? Web { get; set; } = null;
+
+    [Required]
+    public string Email { get; set; } = string.Empty;
+
+    public string? BankAccountNumber { get; set; } = null;
+    public bool Status { get; set; }
+    public virtual ICollection<PurchaseInvoice> PurchaseInvoices { get; set; } = new List<PurchaseInvoice>();
+
+}

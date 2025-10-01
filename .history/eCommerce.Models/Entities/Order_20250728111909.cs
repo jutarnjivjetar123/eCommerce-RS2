@@ -1,0 +1,28 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Orders")]
+public class Order
+{
+    [Key]
+    public int OrderId { get; set; }
+
+    [Required]
+    public string OrderNumber { get; set; } = string.Empty;
+
+    [Required]
+    public int CustomerId { get; set; }
+
+    [ForeignKey(nameof(CustomerId))]
+    public Customer? Customer { get; set; } = null;
+
+    [Required]
+    public DateTime Date { get; set; }
+
+    public bool Status { get; set; }
+    public bool? IsCanceled { get; set; } = null;
+    public virtual ICollection<OrderItem> 
+}

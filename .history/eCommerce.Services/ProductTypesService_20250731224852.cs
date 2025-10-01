@@ -1,0 +1,27 @@
+using System;
+using eCommerce.Models;
+using eCommerce.Models.SearchObjects;
+using eCommerce.Services.Interfaces;
+using MapsterMapper;
+
+namespace eCommerce.Services;
+
+public class ProductTypesService(AppDbContext dbContext, IMapper mapper) : IProductTypesService
+{
+    private readonly AppDbContext _dbContext = dbContext;
+    private readonly IMapper _mapper = mapper;
+
+    public PagedResult<ProductTypesResponse> GetList(ProductTypesSearchObject searchObject)
+    {
+        List<ProductTypesResponse> result = [];
+
+        var query = _dbContext.ProductTypes.AsQueryable();
+
+        if (!string.IsNullOrEmpty(searchObject.NameGTE))
+        { 
+            
+        }
+
+
+    }
+}

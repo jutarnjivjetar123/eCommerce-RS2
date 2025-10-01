@@ -1,0 +1,21 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("SalesInvoices")]
+public class SalesInvoice
+{
+    [Key]
+    public int SalesInvoiceId { get; set; }
+
+    [Required]
+    public string InvoiceNumber { get; set; } = string.Empty;
+    public DateTime Date { get; set; }
+
+    [Required]
+    public int UserId { get; set; }
+
+    [ForeignKey]
+}

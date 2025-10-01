@@ -1,0 +1,32 @@
+using System;
+
+namespace eCommerce.Models;
+
+public class User
+{
+    public int UserId { get; set; }
+
+    public string FirstName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
+    [Required, MaxLength(100)]
+    public string? Email { get; set; } = null;
+
+    [MaxLength(20)]
+    public string? PhoneNumber { get; set; } = null;
+
+    public string Username { get; set; } = string.Empty;
+
+    public string PasswordHash { get; set; } = string.Empty;
+
+    public string PasswordSalt { get; set; } = string.Empty;
+
+    
+    public bool? Status { get; set; } = true;
+
+    public virtual ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
+
+    public virtual ICollection<PurchaseInvoice> PurchaseInvoices { get; set; } = new List<PurchaseInvoice>();
+
+
+    public virtual ICollection<SalesInvoice> SalesInvoices { get; set; } = new List<SalesInvoice>();
+}

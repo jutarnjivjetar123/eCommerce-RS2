@@ -1,0 +1,24 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.Identity.Client;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Users")]
+public class User
+{
+    [Key]
+    public int UserId { get; set; }
+    public string FirstName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
+    public string? Email { get; set; } = null;
+    public string? PhoneNumber { get; set; } = null;
+    public string Username { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
+    public string PasswordSalt { get; set; } = string.Empty;
+    public bool? Status { get; set; } 
+
+    public virtual ICollection<UserRole> UserRoles { get; set; } = new List(
+
+}

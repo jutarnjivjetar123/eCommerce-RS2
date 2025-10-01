@@ -1,0 +1,34 @@
+using System;
+using eCommerce.Models.SearchObjects;
+using eCommerce.Services.Interfaces;
+using MapsterMapper;
+
+namespace eCommerce.Services;
+
+public class BaseCRUDService<TModel, TSearch, TDbEntity, TInsert, TUpdate>(AppDbContext dbContext, IMapper mapper) : BaseService<TModel, TSearch, TDbEntity>(dbContext, mapper) where TModel : class where TSearch : BaseSearchObject where TDbEntity : class, ICRUDService<TModel, TSearch, TInsert, TUpdate>
+{
+    public TModel Insert(TInsert request)
+    {
+
+
+
+        TDbEntity entity = _mapper.Map<TDbEntity>(request);
+
+        BeforeInsert(request, entity);
+
+        _dbContext.Add(entity);
+        _dbContext.SaveChanges();
+
+        return _mapper.Map<TModel>(entity);
+    }
+
+    public void BeforeInsert(TInsert request, TDbEntity entity)
+    {
+
+    }
+
+    public TModel Update(int id, TUpdate request)
+    {
+
+    }
+}

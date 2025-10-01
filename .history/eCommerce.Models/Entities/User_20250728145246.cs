@@ -1,0 +1,34 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.Identity.Client;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Users")]
+public class User : BaseEntityClass
+{
+    [Key]
+    public int UserId { get; set; }
+
+    [Required, MaxLength(100)]
+    public string FirstName { get; set; } = string.Empty;
+    [Required, MaxLength(100)]
+    public string LastName { get; set; } = string.Empty;
+    [Required, MaxLength()]
+    public string? Email { get; set; } = null;
+    public string? PhoneNumber { get; set; } = null;
+
+    [Required, MaxLength(20)]
+    public string Username { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
+    public string PasswordSalt { get; set; } = string.Empty;
+    public bool? Status { get; set; }
+
+    public virtual ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
+
+    public virtual ICollection<PurchaseInvoice> PurchaseInvoices { get; set; } = new List<PurchaseInvoice>();
+
+
+    public virtual ICollection<SalesInvoice> SalesInvoices { get; set; } = new List<SalesInvoice>();
+}

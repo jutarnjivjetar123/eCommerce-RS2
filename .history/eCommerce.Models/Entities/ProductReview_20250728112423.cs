@@ -1,0 +1,16 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("ProductReviews")]
+public class ProductReview
+{
+    [Key]
+    public int ProductReviewId { get; set; }
+
+    public int ProductId { get; set; }
+
+    [ForeignKey(nameof())]
+}

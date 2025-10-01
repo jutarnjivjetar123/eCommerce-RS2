@@ -1,0 +1,35 @@
+using System;
+using eCommerce.Models;
+using eCommerce.Models.SearchObjects;
+using eCommerce.Services.Interfaces;
+using MapsterMapper;
+
+namespace eCommerce.Services;
+
+public class BaseService<TModel, TSearch, TDbEntity>(
+    AppDbContext dbContext,
+    IMapper mapper
+    ) : IService<TModel, TSearch> where TSearch : BaseSearchObject where TDbEntity : class
+{
+    public AppDbContext _dbContext = dbContext;
+    public IMapper _mapper = mapper;
+
+    public TModel GetById(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public PagedResult<TModel> GetPaged(TSearch search)
+    {
+        List<TModel> result = [];
+
+        var query = _dbContext.Set<TDbEntity>().AsQueryable();
+
+        int count = query.Count();
+
+        if (search.Page.HasValue && search.PageSize.HasValue)
+        { 
+            query = query.Skip(search.Page.Value).
+        }
+    }
+}

@@ -1,0 +1,16 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Products")]
+public class Product
+{
+    [Key]
+    public int ProductId { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string ProductNumber { get; set; } = string.Empty;
+    
+
+}

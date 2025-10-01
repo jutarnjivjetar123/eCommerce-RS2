@@ -1,0 +1,45 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace eCommerce.Models.Entities;
+
+[Table("Products")]
+public class Product
+{
+    [Key]
+    public int ProductId { get; set; }
+
+    [Required, MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
+
+    [Required, MaxLength(50)]
+    public string ProductNumber { get; set; } = string.Empty;
+
+    [Column(TypeName = "decimal(18,2)")]
+    [Range(0, double.MaxValue)]
+    public decimal Price { get; set; } = 0.0m;
+
+    [Required]
+    public int ProductTypeId { get; set; }
+
+    [ForeignKey(nameof(ProductTypeId))]
+    public ProductType? ProductType { get; set; } = null;
+    
+    [Required]
+    public int UnitOfMeasureId { get; set; }
+
+    [ForeignKey(nameof(UnitOfMeasureId))]
+    public UnitOfMeasure? UnitOfMeasure { get; set; } = null;
+
+    public byte[]? Image { get; set; }
+
+    public byte[]? ThumbnailImage { get; set; }
+
+    public bool? Status { get; set; }
+
+    [MaxLength(50)]
+    public string? StateMachine { get; set; }
+
+    
+}

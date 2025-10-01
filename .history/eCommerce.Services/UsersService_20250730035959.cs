@@ -1,0 +1,41 @@
+using System;
+using System.Buffers;
+using eCommerce.Models;
+using eCommerce.Models.Entities;
+using eCommerce.Models.Requests;
+using eCommerce.Services.Interfaces;
+using MapsterMapper;
+using Microsoft.Identity.Client;
+
+namespace eCommerce.Services;
+
+public class UsersService(AppDbContext dbContext, IMapper mapper) : IUsersService
+{
+    private readonly AppDbContext _dbContext = dbContext;
+    private readonly IMapper _mapper = mapper;
+    public List<UserResponse> GetList()
+    {
+        List<UserResponse> result = new List<UserResponse>();
+
+        var list = _dbContext.Users.ToList();
+
+        result = _mapper.Map(list, result);
+
+        return result;
+    }
+
+    public UserResponse Insert(UserInsertRequest request)
+    {
+        if (request.Password != request.PasswordConfirmation)
+        {
+            throw new Exception("Password and password confirmation must be the same");
+        }
+
+
+    }
+
+    public static string GenerateSalt()
+    { 
+        var 
+    }
+}
